@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Define identifier format -->
+    <xs:simpleType name="Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9a-f]{32}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Define valid message roles -->
+    <xs:simpleType name="Role">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="user"/>
+            <xs:enumeration value="assistant"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Define valid feedback values -->
+    <xs:simpleType name="Feedback">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="none"/>
+            <xs:enumeration value="like"/>
+            <xs:enumeration value="dislike"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Prevent empty conversation titles -->
+    <xs:simpleType name="Title">
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Define the message structure -->
+    <xs:complexType name="Message">
+
+        <xs:sequence>
+
+            <xs:element name="content"
+                        type="xs:string"/>
+
+            <xs:element name="reasoning"
+                        type="xs:string"/>
+
+            <xs:element name="attachments">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="attachment"
+                                    type="xs:string"
+                                    minOccurs="0"
+                                    maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+        </xs:sequence>
+
+        <xs:attribute name="id"
+                      type="Identifier" use="required"/>
+
+        <xs:attribute name="parent_id"
+                      type="Identifier"/>
+
+        <xs:attribute name="role"
+                      type="Role" use="required"/>
+
+        <xs:attribute name="created_at"
+                      type="xs:dateTime" use="required"/>
+
+        <xs:attribute name="feedback"
+                      type="Feedback" use="required"/>
+
+        <xs:attribute name="deep_think"
+                      type="xs:boolean" use="required"/>
+
+        <xs:attribute name="web_search"
+                      type="xs:boolean" use="required"/>
+
+    </xs:complexType>
+
+    <!-- Define the conversation structure -->
+    <xs:element name="conversation">
+
+        <xs:complexType>
+
+            <xs:sequence>
+
+                <xs:element name="title" type="Title"/>
+
+                <xs:element name="messages">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="message"
+                                        type="Message"
+                                        minOccurs="0"
+                                        maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+            </xs:sequence>
+
+            <xs:attribute name="id"
+                          type="Identifier" use="required"/>
+
+            <xs:attribute name="created_at"
+                          type="xs:dateTime" use="required"/>
+
+            <xs:attribute name="updated_at"
+                          type="xs:dateTime" use="required"/>
+
+            <xs:attribute name="is_pinned"
+                          type="xs:boolean" use="required"/>
+
+            <xs:attribute name="active_message_id"
+                          type="Identifier"/>
+
+        </xs:complexType>
+
+        <!-- Ensure unique message identifiers -->
+        <xs:key name="messageKey">
+            <xs:selector xpath="messages/message"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <!-- Validate parent message references -->
+        <xs:keyref name="parentReference" refer="messageKey">
+            <xs:selector xpath="messages/message"/>
+            <xs:field xpath="@parent_id"/>
+        </xs:keyref>
+
+        <!-- Validate the active message reference -->
+        <xs:keyref name="activeReference" refer="messageKey">
+            <xs:selector xpath="."/>
+            <xs:field xpath="@active_message_id"/>
+        </xs:keyref>
+
+    </xs:element>
+
+</xs:schema>

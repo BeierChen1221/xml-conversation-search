@@ -1,0 +1,30 @@
+# Runtime data, generated synthetic datasets, and indexes
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.lock
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local tools and secrets
+.vscode/
+.idea/
+.env
+.env.*
+.DS_Store
+Thumbs.db

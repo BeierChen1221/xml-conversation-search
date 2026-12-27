@@ -1,0 +1,3 @@
+target_mb,actual_mb,conversations,query_type,keyword,repeats,candidates,matches,index_build_s,index_size_mb,full_scan_s,indexed_search_s,speedup,consistent
+10000,9999.93258,81918,Rare keyword,benchmark needle,3,820,820,5061.858518100002,3024.371712,427.8722989333328,1.709827599998486,250.24294784673708,True
+10000,9999.93258,81918,No match,unknown_keyword_2026,3,0,0,5061.858518100002,3024.371712,397.63012770000205,0.42349460000211064,938.9260871284316,True
