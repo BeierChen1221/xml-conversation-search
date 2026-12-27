@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XML Conversation Search</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="XML Conversation Search home"><span class="brand-mark">&lt;/&gt;</span><span>Conversation Search<small>XML storage · SQLite index</small></span></a>
+    <a class="docs-link" href="/docs" target="_blank" rel="noopener">API documentation <span>↗</span></a>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-head"><h2>Conversations <span id="count">0</span></h2><button id="new" class="button primary">＋ New</button></div>
+      <div class="search-panel">
+        <form id="search-form">
+          <label for="keyword">Keyword search</label>
+          <div class="search-input"><span aria-hidden="true">⌕</span><input id="keyword" placeholder="Search title or messages" maxlength="200" required></div>
+          <label for="mode" class="sr-only">Search method</label>
+          <select id="mode">
+            <option value="compare">Compare both methods</option>
+            <option value="indexed">N-gram index</option>
+            <option value="scan">Full XML scan</option>
+          </select>
+          <div class="search-buttons"><button class="button primary" id="search-submit">Search</button><button type="button" class="button muted" id="clear">Clear</button></div>
+        </form>
+        <div id="search-stats" class="stats" hidden></div>
+      </div>
+      <div class="list-caption" id="list-caption">All conversations</div>
+      <div id="conversation-list" class="conversation-list" aria-label="Conversation list"></div>
+      <div class="sidebar-footer">Local conversation archive</div>
+    </aside>
+    <main class="main">
+      <section id="empty" class="empty-state"><div class="empty-symbol">&lt;/&gt;</div><h1>Select a conversation</h1><p>Create a conversation or select one from the archive.</p><button class="button primary" id="empty-new">New conversation</button></section>
+      <section id="detail" hidden>
+        <div class="detail-header">
+          <div><h1 id="title"></h1><p id="subtitle"></p></div>
+          <div class="actions">
+            <button class="button muted" id="pin"></button><button class="button muted" id="rename">Rename</button>
+            <a class="button muted" id="export" download>Export XML ↓</a><button class="button danger" id="delete">Delete</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Message view">
+          <button role="tab" aria-selected="true" id="active-tab" class="tab selected">Active history</button>
+          <button role="tab" aria-selected="false" id="all-tab" class="tab">All stored versions</button>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="message-form" class="composer">
+          <div class="composer-top"><label for="content">Add a stored message</label><select id="role" aria-label="Message role"><option value="user">User</option><option value="assistant">Assistant</option></select></div>
+          <textarea id="content" rows="3" maxlength="20000" required placeholder="Write the message to store…"></textarea>
+          <div class="composer-bottom"><span>Messages are stored as records. No AI response is generated.</span><button class="button primary" id="add-submit">＋ Add message</button></div>
+        </form>
+      </section>
+      <div id="feedback" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="dialog">
+    <form id="dialog-form">
+      <h2 id="dialog-title"></h2><label for="dialog-input" id="dialog-label"></label>
+      <textarea id="dialog-input" rows="3" required></textarea>
+      <div class="dialog-actions"><button type="button" class="button muted" id="cancel">Cancel</button><button class="button primary" id="dialog-save">Save</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
